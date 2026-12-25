@@ -1,8 +1,9 @@
 # jupy-space
 
 Bar vertikal Quickshell di sisi kiri desktop, full height. Workspace ada di
-pojok atas; jam, tanggal, baterai, volume (sound), dan Wi-Fi ada di pojok
-bawah. Tiap komponen punya file sendiri supaya gampang diedit atau ditambah.
+pojok atas; baterai & sound (diputar 90°), Wi-Fi, tanggal, lalu jam ada di
+pojok bawah (jam paling bawah). Tiap komponen punya file sendiri supaya
+gampang diedit atau ditambah.
 
 ## Jalankan
 
@@ -64,17 +65,25 @@ memasang lewat paket resmi Arch: `sudo pacman -S matugen`.
   ulang di `templates/ColorPalette.qml`.
 - **Pindah komponen atas/bawah atau urutannya** → edit `Item` di
   `components/Bar.qml`. Grup bawah ada di `Column` yang di-anchor ke
-  `parent.bottom`; workspace di-anchor ke `parent.top`.
+  `parent.bottom` dengan urutan baterai, sound, Wi-Fi, tanggal, jam;
+  workspace di-anchor ke `parent.top`. Baterai & sound diputar `-90°`
+  di dalam slot `26×56` (ikon di bawah, teks di atas, sejajar).
 - **Ubah tampilan satu komponen** → edit file komponennya sendiri
   (`Clock.qml`, `Battery.qml`, dst.). Semua komponen memakai `Card` dan
   `Theme` yang sama.
 - **Workspace**: klik nomor untuk pindah workspace. Mendukung Hyprland
   mode Lua (`hl.dsp.focus`) maupun config biasa (`workspace N`).
-- **Sound**: klik kiri untuk mute/unmute, scroll untuk ubah volume 2%.
+- **Sound**: klik kiri untuk mute/unmute, scroll untuk ubah volume 2%; teks
+  volume muncul ke atas dari ikon saat di-hover.
 - **Baterai**: ikon memakai warna aksen yang sama dengan jam; teks persentase
-  berubah merah saat ≤10% dan kuning saat ≤20% (tidak saat charging).
+  muncul ke atas dari ikon saat di-hover dan berubah merah saat ≤10% / kuning
+  saat ≤20% (tidak saat charging). Hover juga menampilkan popup mengambang
+  berisi perkiraan waktu menuju 10% (fallback ke waktu menuju habis bila
+  perhitungan tidak masuk akal).
 - **Wi-Fi**: ikon memakai warna aksen yang sama dengan jam; teks SSID yang
-  terhubung (atau `Offline` / `Off`) muncul saat di-hover.
+  terhubung (atau `Offline` / `Off`) muncul saat di-hover sebagai jendela
+  mengambang di samping ikon dengan latar tema dan border rounded.
+- **Jam**: format dua baris — dua angka jam di atas, dua angka menit di bawah.
 - **Tanggal**: memakai locale `id_ID`; ganti di `Date.qml` kalau mau format lain.
 
 ## Catatan sistem

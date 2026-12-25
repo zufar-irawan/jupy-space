@@ -5,11 +5,11 @@ import QtQuick
 // ke components/ColorPalette.qml; ubah templates/ColorPalette.qml untuk memetakan warna.
 QtObject {
     // Ukuran
-    readonly property int barWidth: 100
-    readonly property int barPadding: 10
-    readonly property int cardWidth: 80
-    readonly property int cardRadius: 20
-    readonly property int cardSpacing: 8
+    readonly property int barWidth: 64
+    readonly property int barPadding: 6
+    readonly property int cardWidth: 56
+    readonly property int cardRadius: 14
+    readonly property int cardSpacing: 4
     readonly property int workspaceCount: 5
 
     // Font

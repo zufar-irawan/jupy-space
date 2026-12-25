@@ -1,11 +1,14 @@
 import QtQuick
+import QtQuick.Layouts
 import Quickshell.Services.Pipewire
 
 // Volume output: klik = mute/unmute, scroll = ubah volume 2%.
 Card {
     id: root
 
-    height: 64
+    // Root mengikuti RowLayout yang sudah diputar -90°.
+    width: layout.implicitHeight
+    height: layout.implicitWidth
 
     readonly property var sink: Pipewire.defaultAudioSink
     readonly property var audio: sink ? sink.audio : null
@@ -38,25 +41,50 @@ Card {
         if (root.audio.volume > 0 && root.audio.muted) root.audio.muted = false;
     }
 
-    Column {
+    // RowLayout: ikon dan teks sejajar di satu garis; setelah diputar -90°
+    // keduanya tersusun vertikal di tengah (ikon di bawah, teks di atas).
+    RowLayout {
+        id: layout
         anchors.centerIn: parent
-        spacing: 2
+        rotation: -90
+        spacing: root.hovered ? 5 : 0
 
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: root.icon
-            color: root.theme.accent
-            font.family: root.theme.fontFamily
-            font.pixelSize: 22
+        Behavior on spacing {
+            NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
         }
 
         Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: !root.ready ? "--%" : root.muted ? "Muted" : root.volume + "%"
-            color: root.muted ? root.accent : root.theme.text
+            Layout.alignment: Qt.AlignVCenter
+            text: root.icon
+            color: root.theme.accent
             font.family: root.theme.fontFamily
-            font.pixelSize: 13
-            font.weight: Font.DemiBold
+            font.pixelSize: 18
+        }
+
+        // Teks muncul ke atas dari ikon saat hover (ter-clip sampai lebarnya).
+        Item {
+            id: reveal
+            property real revealWidth: root.hovered ? value.implicitWidth : 0
+
+            Layout.alignment: Qt.AlignVCenter
+            Layout.preferredWidth: revealWidth
+            Layout.preferredHeight: value.implicitHeight
+            clip: true
+
+            Behavior on revealWidth {
+                NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
+            }
+
+            Text {
+                id: value
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                text: !root.ready ? "--%" : root.muted ? "Muted" : root.volume + "%"
+                color: root.muted ? root.accent : root.theme.text
+                font.family: root.theme.fontFamily
+                font.pixelSize: 19
+                font.weight: Font.DemiBold
+            }
         }
     }
 

@@ -5,7 +5,7 @@ import Quickshell
 Card {
     id: root
 
-    height: 60
+    height: 46
     accent: theme.accent
 
     readonly property var localeId: Qt.locale("id_ID")
@@ -18,7 +18,7 @@ Card {
     Column {
         anchors.centerIn: parent
         spacing: 1
-        width: parent.width - 12
+        width: parent.width - 8
 
         Text {
             width: parent.width
@@ -26,9 +26,9 @@ Card {
             text: root.localeId.dayName(clock.date.getDay(), Locale.LongFormat).toUpperCase()
             color: root.theme.accent
             font.family: root.theme.fontFamily
-            font.pixelSize: 10
+            font.pixelSize: 9
             font.weight: Font.DemiBold
-            font.letterSpacing: 1.2
+            font.letterSpacing: 1.0
         }
 
         Text {
@@ -37,7 +37,7 @@ Card {
             text: clock.date.getDate() + " " + root.localeId.monthName(clock.date.getMonth(), Locale.ShortFormat)
             color: root.theme.text
             font.family: root.theme.fontFamily
-            font.pixelSize: 14
+            font.pixelSize: 12
             font.weight: Font.DemiBold
         }
     }

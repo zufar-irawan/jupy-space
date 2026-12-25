@@ -6,13 +6,13 @@ import Quickshell.Hyprland
 Card {
     id: root
 
-    height: column.height + 16
+    height: column.height + 10
     accent: theme.accent
 
     Column {
         id: column
         anchors.centerIn: parent
-        spacing: 5
+        spacing: 4
 
         Repeater {
             model: root.theme.workspaceCount
@@ -32,9 +32,9 @@ Card {
                 readonly property bool active: workspace !== null && workspace.active
                 readonly property bool occupied: workspace !== null
 
-                width: 44
-                height: 32
-                radius: 10
+                width: 32
+                height: 24
+                radius: 8
                 color: active ? root.theme.accent : hovered ? root.theme.cardHover : "transparent"
                 border.width: active ? 0 : 1
                 border.color: occupied ? root.theme.outline : root.theme.outlineVariant
@@ -48,7 +48,7 @@ Card {
                     text: btn.wsId
                     color: btn.active ? root.theme.onAccent : btn.occupied ? root.theme.text : root.theme.muted
                     font.family: root.theme.fontFamily
-                    font.pixelSize: 15
+                    font.pixelSize: 12
                     font.weight: btn.active ? Font.Bold : Font.DemiBold
                 }
 

@@ -6,7 +6,7 @@ import Quickshell.Networking
 Card {
     id: root
 
-    height: 64
+    height: 46
 
     readonly property var wifiDevice: {
         const devices = Networking.devices.values;
@@ -35,32 +35,43 @@ Card {
 
     accent: theme.accent
 
-    Column {
+    Text {
         anchors.centerIn: parent
-        spacing: 2
+        text: ""
+        color: root.accent
+        opacity: root.connected ? 1 : 0.55
+        font.family: root.theme.fontFamily
+        font.pixelSize: 18
+    }
 
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: ""
-            color: root.accent
-            opacity: root.connected ? 1 : 0.55
-            font.family: root.theme.fontFamily
-            font.pixelSize: 22
-        }
+    // Teks SSID muncul sebagai jendela mengambang di samping ikon saat hover.
+    PopupWindow {
+        id: popup
+        visible: root.hovered
+        anchor.item: root
+        anchor.rect.x: root.width + 6
+        anchor.rect.y: Math.round((root.height - popup.implicitHeight) / 2)
+        anchor.rect.width: 1
+        anchor.rect.height: 1
+        implicitWidth: Math.ceil(labelText.implicitWidth + 20)
+        implicitHeight: Math.ceil(labelText.implicitHeight + 12)
+        color: "transparent"
 
-        Text {
-            width: root.width - 14
-            horizontalAlignment: Text.AlignHCenter
-            text: root.label
-            elide: Text.ElideRight
-            color: root.theme.text
-            font.family: root.theme.fontFamily
-            font.pixelSize: 11
-            font.weight: Font.DemiBold
-            opacity: root.hovered ? 1 : 0
+        Rectangle {
+            anchors.fill: parent
+            color: root.theme.bar
+            radius: 8
+            border.width: 1
+            border.color: root.theme.cardBorder
 
-            Behavior on opacity {
-                NumberAnimation { duration: 120 }
+            Text {
+                id: labelText
+                anchors.centerIn: parent
+                text: root.label
+                color: root.theme.text
+                font.family: root.theme.fontFamily
+                font.pixelSize: 11
+                font.weight: Font.DemiBold
             }
         }
     }
