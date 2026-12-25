@@ -1,4 +1,7 @@
 import Quickshell
 import "components"
 
-Bar {}
+ShellRoot {
+    Bar {}
+    WallpaperSelector {}
+}

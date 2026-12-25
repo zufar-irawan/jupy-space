@@ -2,7 +2,8 @@
 
 Bar vertikal Quickshell di sisi kiri desktop, full height. Workspace ada di
 pojok atas; baterai & sound (diputar 90°), Wi-Fi, tanggal, lalu jam ada di
-pojok bawah (jam paling bawah). Tiap komponen punya file sendiri supaya
+pojok bawah (jam paling bawah). Ada juga selector wallpaper yang muncul dari
+bawah layar saat menekan `SUPER + W`. Tiap komponen punya file sendiri supaya
 gampang diedit atau ditambah.
 
 ## Jalankan
@@ -29,7 +30,8 @@ components/
 ├── Date.qml              # tanggal (hari + tanggal)
 ├── Battery.qml           # baterai (UPower)
 ├── Sound.qml             # volume output (PipeWire)
-└── Wifi.qml              # nama Wi-Fi yang terhubung (NetworkManager)
+├── Wifi.qml              # nama Wi-Fi yang terhubung (NetworkManager)
+└── WallpaperSelector.qml # bottom sheet pemilih wallpaper (SUPER + W)
 templates/
 └── ColorPalette.qml      # template warna untuk matugen
 ```
@@ -46,6 +48,9 @@ tanpa daemon, jadi praktis tidak memakai resource.
   (`text`, `accent`, `blue`, `green`, dst.).
 - Autostart (`~/.config/hypr/config/autostarts.lua`) menjalankan matugen
   setelah `awww img`.
+- Saat ganti wallpaper dari selector, matugen langsung menimpa
+  `components/ColorPalette.qml` — tidak ada cache palet per-wallpaper; hanya
+  palet aktif yang tersimpan.
 
 Kalau ganti wallpaper manual, jalankan ulang matugen:
 
@@ -85,6 +90,13 @@ memasang lewat paket resmi Arch: `sudo pacman -S matugen`.
   mengambang di samping ikon dengan latar tema dan border rounded.
 - **Jam**: format dua baris — dua angka jam di atas, dua angka menit di bawah.
 - **Tanggal**: memakai locale `id_ID`; ganti di `Date.qml` kalau mau format lain.
+- **Wallpaper**: tekan `SUPER + W` untuk membuka bottom sheet berisi thumbnail
+  dari `~/Pictures/Wallpapers` (format jpg/jpeg/png/webp/gif/bmp/avif), tetap
+  muncul meskipun hanya ada satu wallpaper. Gunakan panah kiri/kanan untuk
+  memilih lalu `Enter`/`Space` untuk menerapkan, atau klik langsung thumbnail
+  (`awww img` + `matugen`). Tutup dengan klik di luar panel atau `Esc`. Bisa
+  juga lewat IPC: `qs -c jupy-space ipc call wallpaper toggle`. Keybind ada di
+  `~/.config/hypr/config/keybindings.lua`.
 
 ## Catatan sistem
 
