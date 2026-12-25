@@ -43,35 +43,19 @@ Card {
         return -1;
     }
 
-    readonly property real secondsTo10: {
-        if (!ready || percent <= 10) return -1;
-        if (device.changeRate < 0 && device.energyCapacity > 0) {
-            const remainingWh = device.energy - device.energyCapacity * 0.10;
-            if (remainingWh > 0) return remainingWh / -device.changeRate * 3600;
-        }
-        if (secondsToEmpty > 0) return secondsToEmpty * (percent - 10) / percent;
-        return -1;
-    }
-
-    function reasonable(seconds) {
-        return seconds > 0 && seconds < 7 * 24 * 3600;
-    }
-
     function formatDuration(seconds) {
         const totalMinutes = Math.max(1, Math.round(seconds / 60));
         const h = Math.floor(totalMinutes / 60);
         const m = totalMinutes % 60;
-        return h > 0 ? h + "j " + m + "m" : m + "m";
+        return h > 0 ? h + "h " + m + "m" : m + "m";
     }
 
     readonly property string hoverText: {
         if (!ready) return "--";
-        if (charging) return device.timeToFull > 0 ? "Penuh dalam " + formatDuration(device.timeToFull) : "Mengisi";
-        if (full) return "Penuh";
-        if (percent > 10 && reasonable(secondsTo10))
-            return formatDuration(secondsTo10) + " menuju 10%";
-        if (reasonable(secondsToEmpty))
-            return formatDuration(secondsToEmpty) + " menuju habis";
+        if (charging) return device.timeToFull > 0 ? "Full in" + formatDuration(device.timeToFull) : "Mengisi";
+        if (full) return "Full";
+        if (percent > 10 && secondsToEmpty)
+            return formatDuration(secondsToEmpty);
         return "--";
     }
 

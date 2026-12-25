@@ -8,7 +8,7 @@ Card {
     height: 46
     accent: theme.accent
 
-    readonly property var localeId: Qt.locale("id_ID")
+    readonly property var localeId: Qt.locale("en_EN")
 
     SystemClock {
         id: clock
