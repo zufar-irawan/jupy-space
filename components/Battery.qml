@@ -52,7 +52,7 @@ Card {
 
     readonly property string hoverText: {
         if (!ready) return "--";
-        if (charging) return device.timeToFull > 0 ? "Full in" + formatDuration(device.timeToFull) : "Mengisi";
+        if (charging) return device.timeToFull > 0 ? "Full in " + formatDuration(device.timeToFull) : "Charging";
         if (full) return "Full";
         if (percent > 10 && secondsToEmpty)
             return formatDuration(secondsToEmpty);

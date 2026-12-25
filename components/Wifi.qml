@@ -10,10 +10,22 @@ Card {
 
     readonly property var wifiDevice: {
         const devices = Networking.devices.values;
+
         for (let i = 0; i < devices.length; i++) {
-            if (devices[i].type === DeviceType.Wifi) return devices[i];
+            if (devices[i].type !== DeviceType.Wifi) 
+                continue;
+
+            const networks = devices[i].networks.values;
+
+            for (let j = 0; j < networks.length; j++){
+                if (networks[j].connected)
+                    return devices[i];
+            }
         }
-        return null;
+
+        return devices.find(
+            device => device.type === DeviceType.Wifi
+        ) ?? null;
     }
 
     readonly property var network: {

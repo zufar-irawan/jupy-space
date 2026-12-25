@@ -26,7 +26,7 @@ components/
 ├── Card.qml              # kotak/kartu dasar untuk semua komponen
 ├── Workspaces.qml        # workspace Hyprland (pojok atas)
 ├── Clock.qml             # jam (HH:mm)
-├── Date.qml              # tanggal Indonesia (hari + tanggal)
+├── Date.qml              # tanggal (hari + tanggal)
 ├── Battery.qml           # baterai (UPower)
 ├── Sound.qml             # volume output (PipeWire)
 └── Wifi.qml              # nama Wi-Fi yang terhubung (NetworkManager)
